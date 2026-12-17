@@ -1,0 +1,52 @@
+# MiniPixel AI Training & Model Configuration
+# All relative paths are resolved from the project root.
+
+paths:
+  data_dir: data
+  outputs_dir: outputs
+  samples_dir: outputs/samples
+  generated_dir: outputs/samples/generated
+  checkpoints_dir: outputs/checkpoints
+  logs_dir: outputs/logs
+
+data:
+  dataset_name: CIFAR10
+  image_size: 16
+  channels: 3
+  val_fraction: 0.1
+  seed: 42
+  horizontal_flip: true
+
+model:
+  in_channels: 3
+  out_channels: 3
+  base_channels: 64
+  channel_mults: [1, 2, 2]
+  num_res_blocks: 2
+  time_embed_dim: 128
+  dropout: 0.1
+
+diffusion:
+  timesteps: 1000
+  beta_schedule: linear
+  beta_start: 0.0001
+  beta_end: 0.02
+
+resources:
+  profile_name: cuda_4gb_compact
+  device: cuda
+  batch_size: 32
+  num_workers: 0
+  pin_memory: true
+  use_amp: false
+
+training:
+  epochs: 50
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  ema_decay: 0.999
+  grad_clip_norm: 1.0
+  sample_interval_epochs: 5
+  checkpoint_interval_epochs: 5
+  num_eval_samples: 64
+  seed: 42

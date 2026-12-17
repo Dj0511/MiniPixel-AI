@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datasets & training outputs
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Logs & IDE files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
